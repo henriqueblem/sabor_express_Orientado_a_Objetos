@@ -1,4 +1,5 @@
 from modelos.avaliacao import Avaliacao
+from modelos.cardapio.item_cardapio import ItemCardapio
 
 class Restaurante:
     """Classe criada para instanciar os restaurantes cadastrados no aplicativo"""
@@ -11,6 +12,7 @@ class Restaurante:
         self._categoria = categoria.upper()
         self._ativo = False
         self._avaliacao = []
+        self._cardapio = []
         Restaurante.restaurantes.append(self)
     
     def __str__(self):
@@ -48,3 +50,23 @@ class Restaurante:
     def alternar_estado(self):
         self._ativo = not self._ativo
 
+    '''Método para instanciar ítens do cardápio'''
+    def adicionar_no_cardapio(self, item):
+        if isinstance(item, ItemCardapio):
+            self._cardapio.append(item)
+
+    '''Propriedade que exibe as informações contidas na lista cardápio do restaurante personalizadas por tipo de item'''
+    @property
+    def exibir_cardapio(self):
+        print(f'\nExibindo cardápio do Restaurante: {self._nome}')
+
+        for i, item in enumerate(self._cardapio, start=1):
+            if hasattr(item, 'descricao_prato'):
+                mensagem_prato = f'{i}. Prato: {item._nome} | Preço: {item._preco} | Descrição: {item.descricao_prato}'
+                print(mensagem_prato)
+            elif hasattr(item, 'tamanho_bebida'):
+                mensagem_bebida = f'{i}. Bebida: {item._nome} | Preço: {item._preco} | Tamanho: {item.tamanho_bebida}'
+                print(mensagem_bebida)
+            elif hasattr(item, 'descricao_sobremesa'):
+                mensagem_sobremesa = f'{i}. Sobremesa: {item._nome} | Preço: {item._preco} | Descrição: {item.descricao_sobremesa}'
+                print(mensagem_sobremesa)

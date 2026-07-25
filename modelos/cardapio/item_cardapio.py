@@ -1,9 +1,14 @@
 '''Superclass (classe mãe)'''
+from abc import ABC, abstractmethod
 
-class ItemCardapio:
+class ItemCardapio(ABC):
     def __init__(self, nome, preco):
         self._nome = nome
         self._preco = preco
 
     def __str__(self):
         return f'{self._nome} | R$ {str(self._preco)}'
+
+    @abstractmethod
+    def aplicar_desconto(self):
+        pass

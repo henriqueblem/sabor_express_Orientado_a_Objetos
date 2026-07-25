@@ -3,4 +3,4 @@
 #Este trata-se de um arquivo de estudos de programação em python. 
 #Meus estudos são inicialmente voltados para o Backend.
 
-![alt text](image.png)
+Abra o terminal e execute o seguinte comando: python app.py
